@@ -1,5 +1,6 @@
 import dns from 'node:dns/promises';
 dns.setServers(['1.1.1.1', '8.8.8.8']); // Your working DNS override
+import ROLES_LIST from '../config/rolesList.js';
 
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
@@ -44,6 +45,7 @@ async function main() {
     email: 'admin@example.com',
     name: 'Admin User',
     password: hashedPassword,
+    roles: [ROLES_LIST.USER || ROLES_LIST.CUSTOMER, ROLES_LIST.ADMIN], // [2001, 5150]
   });
 
   // 5. Create Guest user
@@ -51,6 +53,7 @@ async function main() {
     email: 'gestuser@gmail.com',
     name: 'Guest User',
     password: guestHashedPassword,
+    roles: [ROLES_LIST.USER || ROLES_LIST.CUSTOMER], // [2001]
   });
 
   console.log('✅ Seeding complete!');

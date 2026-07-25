@@ -1,30 +1,18 @@
 import mongoose from 'mongoose';
+import ROLES_LIST from '../config/rolesList.js';
 
 const userSchema = new mongoose.Schema(
   {
-    email: {
-      type: String,
-      required: true,
-      unique: true,
-      lowercase: true,
-      trim: true,
-    },
-    name: {
-      type: String,
-      unique: true,
-      sparse: true, // Allows null/missing values while keeping the unique constraint intact
-      trim: true,
-    },
-    password: {
-      type: String, // Hashed password (optional for OAuth users)
-      default: null,
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, default: null },
+    roles: {
+      type: [Number],
+      enum: Object.values(ROLES_LIST),
+      default: [ROLES_LIST.CUSTOMER], // New signups start as CUSTOMER
     },
   },
-  {
-    timestamps: true, // Automatically manages createdAt and updatedAt
-  }
+  { timestamps: true }
 );
 
-const User = mongoose.model('User', userSchema);
-
-export default User;
+export default mongoose.model('User', userSchema);
